@@ -97,7 +97,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .examples-section { padding: 104px 0 120px; background: var(--paper-soft); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 42px; }
 .section-heading h2 { margin: 21px 0 0; font-size: clamp(42px, 5vw, 66px); line-height: 1; font-weight: 550; letter-spacing: -.065em; }
-.example-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.example-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px; }
+.example-grid article { grid-column: span 2; }
+.example-grid article:nth-child(4), .example-grid article:nth-child(5) { grid-column: span 3; }
 .example-grid video { display: block; width: 100%; height: auto; background: #111; }
 .example-grid h3 { margin: 20px 0 8px; font-size: 24px; letter-spacing: -.035em; }
 .example-grid p, .section-heading p { color: var(--muted); line-height: 1.6; }
@@ -155,7 +157,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .section-heading { align-items: flex-start; margin-bottom: 30px; }
   .section-heading h2 { margin-top: 16px; font-size: 42px; }
   .desktop-link { display: none; }
-  .example-grid { grid-template-columns: 1fr; gap: 38px; }
+  .example-grid { display: flex; flex-direction: column; gap: 38px; }
   .footer-main { display: block; padding-top: 54px; padding-bottom: 48px; }
   .footer-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 22px; margin-top: 45px; }
   .footer-bottom { font-size: 10px; }
