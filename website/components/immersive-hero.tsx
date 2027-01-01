@@ -1,77 +1,18 @@
 "use client";
 
-import { spatialPlayer, type AudioMode } from "@/lib/spatial-audio";
-import { panorama } from "@/lib/panorama";
-import { useEffect, useRef, useState } from "react";
+import { usePanorama, type Clip } from "./use-panorama";
+import { useRef, useState } from "react";
 import { media, paper } from "@/lib/resources";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
-type Clip = { file: string; title: string; heading: number };
 
 export function ImmersiveHero({ clips }: { clips: Clip[] }) {
   const [index, setIndex] = useState(() => Math.max(0, clips.findIndex(clip => clip.file === "seaside")));
   const clip = clips[index];
   const failures = useRef(0);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [muted, setMuted] = useState(true);
-  const [mode, setMode] = useState<AudioMode>("spatial");
-  const audio = useRef<ReturnType<typeof spatialPlayer> | null>(null);
-  const view = useRef({ yaw: 0, pitch: 0 });
-
-  function orient(yaw: number, pitch: number) {
-    view.current = { yaw, pitch };
-    audio.current?.orient(yaw, pitch);
-  }
-
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const camera = useRef<ReturnType<typeof panorama>>(null);
-  const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   const touchToggle = useRef(-Infinity);
-  const [exploring, setExploring] = useState(false);
-  const [interactive, setInteractive] = useState(false);
-
-  useEffect(() => {
-    const surface = canvas.current!;
-    const video = videoRef.current!;
-    function init() {
-      camera.current = panorama(surface, video, orient);
-      setInteractive(!!camera.current);
-    }
-    function lost(event: Event) {
-      event.preventDefault();
-      camera.current?.dispose();
-      camera.current = null;
-      orient(0, 0);
-      setExploring(false);
-      setInteractive(false);
-    }
-    init();
-    surface.addEventListener("webglcontextlost", lost);
-    surface.addEventListener("webglcontextrestored", init);
-    return () => {
-      audio.current?.dispose();
-      audio.current = null;
-      surface.removeEventListener("webglcontextlost", lost);
-      surface.removeEventListener("webglcontextrestored", init);
-      camera.current?.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    camera.current?.setHeading(clip.heading);
-  }, [clip.heading, interactive]);
-
-  useEffect(() => {
-    if (!muted && audio.current) {
-      void audio.current.play(clip.file, clips[(index + 1) % clips.length].file);
-    }
-  }, [index, clip.file, clips, muted]);
-
-  function resetView() {
-    camera.current?.reset();
-    setExploring(false);
-  }
+  const { videoRef, canvas, surface, interactive, exploring, setExploring, resetView,
+    muted, mode, toggleSound, videoMuted } = usePanorama(clip, clips[(index + 1) % clips.length].file);
 
   function toggleView() {
     if (exploring) resetView();
@@ -85,31 +26,6 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
     setIndex(current => (current + 1) % clips.length);
   }
 
-  function toggleSound() {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (!muted) {
-      audio.current?.mute();
-      video.muted = true;
-      setMuted(true);
-      return;
-    }
-    try {
-      audio.current ??= spatialPlayer(video, setMode);
-      audio.current.orient(view.current.yaw, view.current.pitch);
-    } catch {
-      setMode("fixed");
-      video.muted = false;
-    }
-    video.muted = false;
-    setMuted(false);
-    void video.play().catch(() => {
-      audio.current?.mute();
-      setMuted(true);
-    });
-  }
-
   return (
     <section className="immersive-hero" data-exploring={exploring} aria-label="OmniMerse immersive audiovisual research">
       <video
@@ -118,7 +34,7 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
         crossOrigin="anonymous"
         src={media + "/" + clip.file + ".mp4"}
         autoPlay
-        muted={muted || mode === "spatial"}
+        muted={videoMuted}
         onEnded={advance}
         onPlaying={() => { failures.current = 0; }}
         onError={() => {
@@ -130,40 +46,7 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
         aria-hidden="true"
       />
 
-      <canvas
-        className="panorama"
-        ref={canvas}
-        tabIndex={interactive ? 0 : -1}
-        aria-label="360° video. Drag or use the arrow keys to look around. Press Escape to reset."
-        onPointerDown={e => {
-          if (e.button !== 0 || !e.isPrimary) return;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
-        }}
-        onPointerMove={e => {
-          const start = drag.current;
-          if (!start || start.id !== e.pointerId) return;
-          const dx = e.clientX - start.x;
-          const dy = e.clientY - start.y;
-          if (!exploring && Math.hypot(dx, dy) < 4) return;
-          setExploring(true);
-          camera.current?.turn(dx, dy);
-          start.x = e.clientX;
-          start.y = e.clientY;
-        }}
-        onLostPointerCapture={() => { drag.current = null; }}
-        onDoubleClick={resetView}
-        onKeyDown={e => {
-          if (e.key === "Escape" || e.key === "Home") return resetView();
-          const dx = e.key === "ArrowLeft" ? 48 : e.key === "ArrowRight" ? -48 : 0;
-          const dy = e.key === "ArrowUp" ? 48 : e.key === "ArrowDown" ? -48 : 0;
-          if (dx || dy) {
-            e.preventDefault();
-            setExploring(true);
-            camera.current?.turn(dx, dy);
-          }
-        }}
-      />
+      {surface}
       <div className="immersive-hero-overlay" />
 
       <div className="immersive-hero-content page-shell">

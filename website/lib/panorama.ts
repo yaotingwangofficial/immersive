@@ -25,7 +25,7 @@ void main() {
 }`;
 
 export function panorama(canvas: HTMLCanvasElement, video: HTMLVideoElement,
-                         onView: (yaw: number, pitch: number) => void) {
+                         onView: (yaw: number, pitch: number) => void, subjectOffset = 0) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
   if (!gl) return null;
 
@@ -65,8 +65,8 @@ export function panorama(canvas: HTMLCanvasElement, video: HTMLVideoElement,
 
   function reset() {
     moved = false;
-    // Leave the main subject to the left of the title, including on portrait screens.
-    yaw = heading * Math.PI / 180 + Math.atan(horizontal * 0.52);
+    // The hero offsets the subject to leave room for its title.
+    yaw = heading * Math.PI / 180 + Math.atan(horizontal * subjectOffset);
     pitch = -0.06;
     onView(yaw, pitch);
     draw();
@@ -123,6 +123,7 @@ export function panorama(canvas: HTMLCanvasElement, video: HTMLVideoElement,
   });
   visibility.observe(canvas);
   video.addEventListener("loadeddata", upload);
+  video.addEventListener("seeked", upload);
   resize();
   tick();
   return {
@@ -135,6 +136,7 @@ export function panorama(canvas: HTMLCanvasElement, video: HTMLVideoElement,
       observer.disconnect();
       visibility.disconnect();
       video.removeEventListener("loadeddata", upload);
+      video.removeEventListener("seeked", upload);
       if (callback) video.cancelVideoFrameCallback(callback);
       cancelAnimationFrame(animation);
       gl.deleteTexture(texture);

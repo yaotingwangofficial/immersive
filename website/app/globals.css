@@ -98,7 +98,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 42px; }
 .section-heading h2 { margin: 21px 0 0; font-size: clamp(42px, 5vw, 66px); line-height: 1; font-weight: 550; letter-spacing: -.065em; }
 .example-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.example-grid video { display: block; width: 100%; height: auto; background: #111; }
+.example-player video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .example-grid h3 { margin: 20px 0 8px; font-size: 24px; letter-spacing: -.035em; }
 .example-grid p, .section-heading p { color: var(--muted); line-height: 1.6; }
 .example-grid p { margin: 0; }
@@ -569,5 +569,68 @@ body:has(.immersive-hero) .site-header .mobile-nav nav a {
   .immersive-hero { padding-bottom: 208px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .panorama, .panorama-control { display: none; }
+  .immersive-hero .panorama, .panorama-control { display: none; }
+}
+
+.example-player {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  background: #111;
+  color: white;
+  overflow: hidden;
+  user-select: none;
+}
+.example-player[data-expanded="true"], .example-player:fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  z-index: 100;
+}
+.example-player button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 40px;
+  flex: none;
+  cursor: pointer;
+}
+.scene-status, .example-player .scene-start {
+  position: absolute;
+  border-radius: 30px;
+  background: #080a0ca8;
+}
+.scene-status {
+  top: 10px;
+  left: 10px;
+  font-size: 12px;
+  padding: 4px 10px;
+  pointer-events: none;
+}
+.example-player .scene-start {
+  inset: 0;
+  margin: auto;
+  height: 50px;
+  width: 50px;
+  border: 1px solid #ffffff85;
+}
+.scene-start svg { fill: currentColor; }
+.scene-start:hover { background: #080a0cdf; }
+.scene-controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  padding: 10px 4px 2px;
+  background: linear-gradient(transparent, #000c);
+}
+.scene-controls input {
+  flex: 1;
+  min-width: 0;
+  accent-color: white;
+  cursor: pointer;
+}
+@media (min-width: 641px) and (max-width: 940px) {
+  .example-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

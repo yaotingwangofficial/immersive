@@ -96,7 +96,7 @@ export function spatialPlayer(video: HTMLVideoElement, report: (mode: AudioMode)
     source.start(0, time);
   }
 
-  async function play(file: string, next: string) {
+  async function play(file: string, next?: string) {
     const ticket = ++generation;
     stop();
     // Let the embedded binaural track cover a slow network fetch.
@@ -111,7 +111,7 @@ export function spatialPlayer(video: HTMLVideoElement, report: (mode: AudioMode)
       sync();
       report("spatial");
       // Only prefetch after the current clip has sound.
-      void load(next).catch(() => buffers.delete(next));
+      if (next) void load(next).catch(() => buffers.delete(next));
     } catch {
       if (ticket !== generation) return;
       active = undefined;

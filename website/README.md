@@ -60,5 +60,6 @@ Each 48 kHz PCM16 file has the same stem as its MP4. The channel order is W, Y, 
 (ACN/SN3D). Each clip uses one gain for all channels to preserve the sound field.
 The player rotates a cube of eight virtual speaker directions with the view and
 renders the signals through the browser's HRTFs. Use headphones. Sound starts on
-user interaction. The six standalone video controls and the fallback player use
-the fixed binaural audio embedded in the MP4s.
+user interaction. The hero and all six examples share the same draggable camera
+and spatial decoder. While the sound field loads or if decoding fails, the
+player uses the fixed binaural track embedded in the MP4.
