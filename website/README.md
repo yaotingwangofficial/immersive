@@ -1,6 +1,6 @@
 # OmniMerse Website
 
-The OmniMerse project website presents the paper and five generated audiovisual examples.
+The OmniMerse project website presents the paper and six generated audiovisual examples.
 
 ## Requirements
 
@@ -51,4 +51,4 @@ For a local static export, run `npm run build:pages`; the generated files are wr
 ## Published content
 
 The homepage is also available at `/projects/omnimerse/` for existing links.
-The static export includes the five MP4 clips from `OmniMerse/assets/`.
+The static export includes the six MP4 clips from `OmniMerse/assets/`.

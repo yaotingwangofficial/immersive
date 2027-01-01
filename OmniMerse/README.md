@@ -21,11 +21,11 @@ Each silent preview links to the full panoramic video (768 × 384, 24 fps). The 
 | [MP4 with sound](assets/orchestra.mp4?raw=true) | [MP4 with sound](assets/seaside.mp4?raw=true) | [MP4 with sound](assets/square.mp4?raw=true) |
 | “A woman in a navy gown sings operatically from an open score” | “At a seaside market at sunset, a woman seated on a wooden chair on the left plays an acoustic guitar resting across her lap.” | “Loud, resonant bell tolls from the clock tower recur throughout” |
 
-| Cabin studio | Concert hall |
-| :---: | :---: |
-| [![Cabin studio preview](assets/cabin.gif)](assets/cabin.mp4?raw=true) | [![Concert hall preview](assets/concert.gif)](assets/concert.mp4?raw=true) |
-| [MP4 with sound](assets/cabin.mp4?raw=true) | [MP4 with sound](assets/concert.mp4?raw=true) |
-| “a man wearing over-ear headphones works at an illuminated music setup with a sunburst electric guitar hanging from his shoulder” | “An orchestra performs on a wooden stage in a large concert hall facing rows of empty burgundy seats” |
+| Cabin studio | Concert hall | Cyberpunk standoff |
+| :---: | :---: | :---: |
+| [![Cabin studio preview](assets/cabin.gif)](assets/cabin.mp4?raw=true) | [![Concert hall preview](assets/concert.gif)](assets/concert.mp4?raw=true) | [![Cyberpunk standoff preview](assets/standoff.gif)](assets/standoff.mp4?raw=true) |
+| [MP4 with sound](assets/cabin.mp4?raw=true) | [MP4 with sound](assets/concert.mp4?raw=true) | [MP4 with sound](assets/standoff.mp4?raw=true) |
+| “a man wearing over-ear headphones works at an illuminated music setup with a sunburst electric guitar hanging from his shoulder” | “An orchestra performs on a wooden stage in a large concert hall facing rows of empty burgundy seats” | “On a rain-soaked street in a cyberpunk city at night, a tall alien warrior on the left faces a heavily armored combat robot on the right across a narrow strip of wet pavement.” |
 
 *The quoted lines are excerpts from the generation prompts.*
 

@@ -6,7 +6,8 @@ const examples = [
   { file: "seaside", title: "Seaside market", prompt: "At a seaside market at sunset, a woman seated on a wooden chair on the left plays an acoustic guitar resting across her lap." },
   { file: "square", title: "Town square", prompt: "Loud, resonant bell tolls from the clock tower recur throughout" },
   { file: "cabin", title: "Cabin studio", prompt: "a man wearing over-ear headphones works at an illuminated music setup with a sunburst electric guitar hanging from his shoulder" },
-  { file: "concert", title: "Concert hall", prompt: "An orchestra performs on a wooden stage in a large concert hall facing rows of empty burgundy seats" }
+  { file: "concert", title: "Concert hall", prompt: "An orchestra performs on a wooden stage in a large concert hall facing rows of empty burgundy seats" },
+  { file: "standoff", title: "Cyberpunk standoff", prompt: "On a rain-soaked street in a cyberpunk city at night, a tall alien warrior on the left faces a heavily armored combat robot on the right across a narrow strip of wet pavement." }
 ];
 
 export default function HomePage() {

@@ -15,9 +15,9 @@ Select a preview for the full 10-second clip. Headphones recommended.
 | [![Church orchestra preview](OmniMerse/assets/orchestra.gif)](OmniMerse/assets/orchestra.mp4?raw=true) | [![Seaside market preview](OmniMerse/assets/seaside.gif)](OmniMerse/assets/seaside.mp4?raw=true) | [![Town square preview](OmniMerse/assets/square.gif)](OmniMerse/assets/square.mp4?raw=true) |
 | [MP4 with sound](OmniMerse/assets/orchestra.mp4?raw=true) | [MP4 with sound](OmniMerse/assets/seaside.mp4?raw=true) | [MP4 with sound](OmniMerse/assets/square.mp4?raw=true) |
 
-| Cabin studio | Concert hall |
-| :---: | :---: |
-| [![Cabin studio preview](OmniMerse/assets/cabin.gif)](OmniMerse/assets/cabin.mp4?raw=true) | [![Concert hall preview](OmniMerse/assets/concert.gif)](OmniMerse/assets/concert.mp4?raw=true) |
-| [MP4 with sound](OmniMerse/assets/cabin.mp4?raw=true) | [MP4 with sound](OmniMerse/assets/concert.mp4?raw=true) |
+| Cabin studio | Concert hall | Cyberpunk standoff |
+| :---: | :---: | :---: |
+| [![Cabin studio preview](OmniMerse/assets/cabin.gif)](OmniMerse/assets/cabin.mp4?raw=true) | [![Concert hall preview](OmniMerse/assets/concert.gif)](OmniMerse/assets/concert.mp4?raw=true) | [![Cyberpunk standoff preview](OmniMerse/assets/standoff.gif)](OmniMerse/assets/standoff.mp4?raw=true) |
+| [MP4 with sound](OmniMerse/assets/cabin.mp4?raw=true) | [MP4 with sound](OmniMerse/assets/concert.mp4?raw=true) | [MP4 with sound](OmniMerse/assets/standoff.mp4?raw=true) |
 
 [Explore the method and results →](OmniMerse/)
