@@ -37,6 +37,11 @@ if (!existsSync(outputDir)) {
 rmSync(docsDir, { recursive: true, force: true });
 mkdirSync(docsDir, { recursive: true });
 cpSync(outputDir, docsDir, { recursive: true });
+const mediaDir = resolve(docsDir, "media");
+mkdirSync(mediaDir, { recursive: true });
+for (const clip of ["orchestra.mp4", "river.mp4", "square.mp4"]) {
+  cpSync(resolve(repoDir, "OmniMerse/assets", clip), resolve(mediaDir, clip));
+}
 writeFileSync(resolve(docsDir, ".nojekyll"), "");
 
 console.log("GitHub Pages site generated at repository-root docs/.");

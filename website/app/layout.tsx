@@ -6,11 +6,11 @@ import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "OmniMerse — Immersive Audiovisual Research",
+    default: "OmniMerse — Immersive Audio-Video Generation from Text",
     template: "%s — OmniMerse"
   },
   description:
-    "OmniMerse is a FudanCVL research series exploring immersive audiovisual generation."
+    "OmniMerse generates 360° video and spatial audio from a single text prompt."
 };
 
 export default function RootLayout({

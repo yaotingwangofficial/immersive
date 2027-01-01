@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "website/**"
+      - "OmniMerse/assets/*.mp4"
       - ".github/workflows/build-pages.yml"
   workflow_dispatch:
 

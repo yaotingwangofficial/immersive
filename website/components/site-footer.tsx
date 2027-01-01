@@ -1,3 +1,4 @@
+import { paper, results } from "@/lib/resources";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 
@@ -16,14 +17,13 @@ export function SiteFooter() {
           <div>
             <span className="footer-label">EXPLORE</span>
             <Link href="/">Home</Link>
-            <Link href="/projects">Research projects</Link>
-            <Link href="/#about">About the series</Link>
+            <Link href="/#examples">Examples</Link>
+            <Link href="/#about">About OmniMerse</Link>
           </div>
           <div>
-            <span className="footer-label">PROJECTS</span>
-            <Link href="/projects/omnimerse">OmniMerse</Link>
-            <Link href="/projects/eye">OmniMerse-Eye</Link>
-            <Link href="/projects/any">OmniMerse-Any</Link>
+            <span className="footer-label">RESEARCH</span>
+            <a href={paper}>Paper ↗</a>
+            <a href={results}>Results ↗</a>
           </div>
           <div>
             <span className="footer-label">CONNECT</span>
@@ -33,7 +33,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="page-shell footer-bottom">
-        <span>© {new Date().getFullYear()} OmniMerse Research Series</span>
+        <span>© {new Date().getFullYear()} OmniMerse</span>
         <span>FudanCVL · Research</span>
       </div>
     </footer>

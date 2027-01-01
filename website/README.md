@@ -1,6 +1,6 @@
 # OmniMerse Website
 
-The unified research-series website. The current version focuses on the site shell, navigation, visual system, homepage, and reusable project-page layout. Research-specific content is intentionally left for a later pass.
+The OmniMerse project website presents the paper and three generated audiovisual examples.
 
 ## Requirements
 
@@ -48,14 +48,7 @@ Expected site URL: https://yaotingwangofficial.github.io/immersive/
 
 For a local static export, run `npm run build:pages`; the generated files are written to the repository-root `docs/` directory.
 
-## Routes
+## Published content
 
-- `/` — series homepage
-- `/projects` — project directory
-- `/projects/omnimerse` — OmniMerse project page
-- `/projects/eye` — OmniMerse-Eye project page
-- `/projects/any` — OmniMerse-Any project page
-
-## Design notes
-
-The site uses a shared navigation and footer, a restrained light editorial layout, dark immersive visual panels, and one reusable project-page component. The abstract artwork is CSS-based so that real project media can replace it later without changing the page architecture.
+The homepage is also available at `/projects/omnimerse/` for existing links.
+The static export includes the three MP4 clips from `OmniMerse/assets/`.

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 
 const navigation = [
-  { label: "Research", href: "/projects" },
+  { label: "Examples", href: "/#examples" },
   { label: "About", href: "/#about" }
 ];
 
