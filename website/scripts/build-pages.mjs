@@ -39,7 +39,7 @@ mkdirSync(docsDir, { recursive: true });
 cpSync(outputDir, docsDir, { recursive: true });
 const mediaDir = resolve(docsDir, "media");
 mkdirSync(mediaDir, { recursive: true });
-for (const clip of ["orchestra.mp4", "river.mp4", "square.mp4", "cabin.mp4", "concert.mp4"]) {
+for (const clip of ["orchestra.mp4", "seaside.mp4", "square.mp4", "cabin.mp4", "concert.mp4"]) {
   cpSync(resolve(repoDir, "OmniMerse/assets", clip), resolve(mediaDir, clip));
 }
 writeFileSync(resolve(docsDir, ".nojekyll"), "");

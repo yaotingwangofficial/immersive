@@ -13,13 +13,13 @@ Imagine facing the musician and then turning toward the sea. The music should mo
 
 ## Generated videos
 
-The first three examples appear in Appendix E of the report. Each silent preview links to the full panoramic video (768 × 384, 24 fps). The MP4s use a fixed listening direction, with binaural audio rendered from the generated four-channel sound field. Listen with headphones.
+Each silent preview links to the full panoramic video (768 × 384, 24 fps). The MP4s use a fixed listening direction, with binaural audio rendered from the generated four-channel sound field. Listen with headphones.
 
-| Church orchestra | Woodland river | Town square |
+| Church orchestra | Seaside market | Town square |
 | :---: | :---: | :---: |
-| [![Church orchestra preview](assets/orchestra.gif)](assets/orchestra.mp4?raw=true) | [![Woodland river preview](assets/river.gif)](assets/river.mp4?raw=true) | [![Town square preview](assets/square.gif)](assets/square.mp4?raw=true) |
-| [MP4 with sound](assets/orchestra.mp4?raw=true) | [MP4 with sound](assets/river.mp4?raw=true) | [MP4 with sound](assets/square.mp4?raw=true) |
-| “A woman in a navy gown sings operatically from an open score” | “A clear turquoise river rushes through dense, sunlit woodland” | “Loud, resonant bell tolls from the clock tower recur throughout” |
+| [![Church orchestra preview](assets/orchestra.gif)](assets/orchestra.mp4?raw=true) | [![Seaside market preview](assets/seaside.gif)](assets/seaside.mp4?raw=true) | [![Town square preview](assets/square.gif)](assets/square.mp4?raw=true) |
+| [MP4 with sound](assets/orchestra.mp4?raw=true) | [MP4 with sound](assets/seaside.mp4?raw=true) | [MP4 with sound](assets/square.mp4?raw=true) |
+| “A woman in a navy gown sings operatically from an open score” | “At a seaside market at sunset, a woman seated on a wooden chair on the left plays an acoustic guitar resting across her lap.” | “Loud, resonant bell tolls from the clock tower recur throughout” |
 
 | Cabin studio | Concert hall |
 | :---: | :---: |

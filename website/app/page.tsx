@@ -3,7 +3,7 @@ import { media, results } from "@/lib/resources";
 
 const examples = [
   { file: "orchestra", title: "Church orchestra", prompt: "A woman in a navy gown sings operatically from an open score" },
-  { file: "river", title: "Woodland river", prompt: "A clear turquoise river rushes through dense, sunlit woodland" },
+  { file: "seaside", title: "Seaside market", prompt: "At a seaside market at sunset, a woman seated on a wooden chair on the left plays an acoustic guitar resting across her lap." },
   { file: "square", title: "Town square", prompt: "Loud, resonant bell tolls from the clock tower recur throughout" },
   { file: "cabin", title: "Cabin studio", prompt: "a man wearing over-ear headphones works at an illuminated music setup with a sunburst electric guitar hanging from his shoulder" },
   { file: "concert", title: "Concert hall", prompt: "An orchestra performs on a wooden stage in a large concert hall facing rows of empty burgundy seats" }
