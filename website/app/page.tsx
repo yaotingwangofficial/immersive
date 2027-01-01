@@ -12,7 +12,7 @@ const examples = [
 export default function HomePage() {
   return (
     <main>
-      <ImmersiveHero />
+      <ImmersiveHero clips={examples.map(({ file, title }) => ({ file, title }))} />
       <section className="intro page-shell" id="about">
         <div className="section-label">01 <span /> ABOUT OMNIMERSE</div>
         <div className="intro-content">
