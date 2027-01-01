@@ -6,4 +6,13 @@ OmniMerse turns a single text prompt into a 360° video with spatial audio. View
 
 [![A seaside market at sunset, with music, conversation, and waves arriving from different directions](OmniMerse/assets/teaser.png)](OmniMerse/)
 
+## Generated videos
+
+Select a preview for the full 10-second clip. Headphones recommended.
+
+| Church orchestra | Woodland river | Town square |
+| :---: | :---: | :---: |
+| [![Church orchestra preview](OmniMerse/assets/orchestra.gif)](OmniMerse/assets/orchestra.mp4?raw=true) | [![Woodland river preview](OmniMerse/assets/river.gif)](OmniMerse/assets/river.mp4?raw=true) | [![Town square preview](OmniMerse/assets/square.gif)](OmniMerse/assets/square.mp4?raw=true) |
+| [MP4 with sound](OmniMerse/assets/orchestra.mp4?raw=true) | [MP4 with sound](OmniMerse/assets/river.mp4?raw=true) | [MP4 with sound](OmniMerse/assets/square.mp4?raw=true) |
+
 [Explore the method and results →](OmniMerse/)

@@ -11,6 +11,18 @@ Fudan University
 
 Imagine facing the musician and then turning toward the sea. The music should move to your side as the waves come into view. OmniMerse generates a panorama and a directional sound field from the same prompt so that a viewer can explore the scene from different angles.
 
+## Generated videos
+
+These three examples appear in Appendix E of the report. Each silent preview links to the full panoramic video (768 × 384, 24 fps). The MP4s use a fixed listening direction, with binaural audio rendered from the generated four-channel sound field. Listen with headphones.
+
+| Church orchestra | Woodland river | Town square |
+| :---: | :---: | :---: |
+| [![Church orchestra preview](assets/orchestra.gif)](assets/orchestra.mp4?raw=true) | [![Woodland river preview](assets/river.gif)](assets/river.mp4?raw=true) | [![Town square preview](assets/square.gif)](assets/square.mp4?raw=true) |
+| [MP4 with sound](assets/orchestra.mp4?raw=true) | [MP4 with sound](assets/river.mp4?raw=true) | [MP4 with sound](assets/square.mp4?raw=true) |
+| “A woman in a navy gown sings operatically from an open score” | “A clear turquoise river rushes through dense, sunlit woodland” | “Loud, resonant bell tolls from the clock tower recur throughout” |
+
+*The quoted lines are excerpts from the generation prompts.*
+
 ## How it works
 
 ![OmniMerse jointly generates panoramic video and stereo audio, then combines stereo with intermediate features to predict a four-channel sound field](assets/overview.png)
