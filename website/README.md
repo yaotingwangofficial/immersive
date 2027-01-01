@@ -52,3 +52,13 @@ For a local static export, run `npm run build:pages`; the generated files are wr
 
 The homepage is also available at `/projects/omnimerse/` for existing links.
 The static export includes the six MP4 clips from `OmniMerse/assets/`.
+
+## Spatial playback
+
+The interactive panorama uses four-channel AmbiX audio in `website/public/foa/`.
+Each 48 kHz PCM16 file has the same stem as its MP4. The channel order is W, Y, Z, X
+(ACN/SN3D). Each clip uses one gain for all channels to preserve the sound field.
+The player rotates a cube of eight virtual speaker directions with the view and
+renders the signals through the browser's HRTFs. Use headphones. Sound starts on
+user interaction. The six standalone video controls and the fallback player use
+the fixed binaural audio embedded in the MP4s.

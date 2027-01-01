@@ -1,5 +1,6 @@
 "use client";
 
+import { spatialPlayer, type AudioMode } from "@/lib/spatial-audio";
 import { panorama } from "@/lib/panorama";
 import { useEffect, useRef, useState } from "react";
 import { media, paper } from "@/lib/resources";
@@ -14,6 +15,14 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
   const failures = useRef(0);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+  const [mode, setMode] = useState<AudioMode>("spatial");
+  const audio = useRef<ReturnType<typeof spatialPlayer> | null>(null);
+  const view = useRef({ yaw: 0, pitch: 0 });
+
+  function orient(yaw: number, pitch: number) {
+    view.current = { yaw, pitch };
+    audio.current?.orient(yaw, pitch);
+  }
 
   const canvas = useRef<HTMLCanvasElement>(null);
   const camera = useRef<ReturnType<typeof panorama>>(null);
@@ -26,13 +35,14 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
     const surface = canvas.current!;
     const video = videoRef.current!;
     function init() {
-      camera.current = panorama(surface, video);
+      camera.current = panorama(surface, video, orient);
       setInteractive(!!camera.current);
     }
     function lost(event: Event) {
       event.preventDefault();
       camera.current?.dispose();
       camera.current = null;
+      orient(0, 0);
       setExploring(false);
       setInteractive(false);
     }
@@ -40,6 +50,8 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
     surface.addEventListener("webglcontextlost", lost);
     surface.addEventListener("webglcontextrestored", init);
     return () => {
+      audio.current?.dispose();
+      audio.current = null;
       surface.removeEventListener("webglcontextlost", lost);
       surface.removeEventListener("webglcontextrestored", init);
       camera.current?.dispose();
@@ -49,6 +61,12 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
   useEffect(() => {
     camera.current?.setHeading(clip.heading);
   }, [clip.heading, interactive]);
+
+  useEffect(() => {
+    if (!muted && audio.current) {
+      void audio.current.play(clip.file, clips[(index + 1) % clips.length].file);
+    }
+  }, [index, clip.file, clips, muted]);
 
   function resetView() {
     camera.current?.reset();
@@ -71,13 +89,24 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
     const video = videoRef.current;
     if (!video) return;
 
-    const nextMuted = !muted;
-    video.muted = nextMuted;
-    setMuted(nextMuted);
-
-    if (!nextMuted) {
-      void video.play().catch(() => setMuted(true));
+    if (!muted) {
+      audio.current?.mute();
+      video.muted = true;
+      setMuted(true);
+      return;
     }
+    try {
+      audio.current ??= spatialPlayer(video, setMode);
+      audio.current.orient(view.current.yaw, view.current.pitch);
+    } catch {
+      setMode("fixed");
+      video.muted = false;
+    }
+    setMuted(false);
+    void video.play().catch(() => {
+      audio.current?.mute();
+      setMuted(true);
+    });
   }
 
   return (
@@ -88,7 +117,7 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
         crossOrigin="anonymous"
         src={media + "/" + clip.file + ".mp4"}
         autoPlay
-        muted={muted}
+        muted={muted || mode !== "fixed"}
         onEnded={advance}
         onPlaying={() => { failures.current = 0; }}
         onError={() => {
@@ -173,14 +202,15 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
       )}
       <div className="immersive-hero-meta">
         <p className="immersive-hero-attribution">
-          {clip.title} · Fixed binaural audio
+          {clip.title} · {muted ? "Spatial audio" : mode === "fixed" ? "Fixed binaural audio" :
+            mode === "loading" ? "Loading spatial audio…" : "Spatial audio · Headphones recommended"}
         </p>
         <button
           className="immersive-sound-toggle"
           type="button"
           onClick={toggleSound}
           aria-pressed={!muted}
-          aria-label={muted ? "Turn ambient sound on" : "Mute ambient sound"}
+          aria-label={muted ? "Turn spatial audio on" : "Mute audio"}
         >
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 9h4l5-4v14l-5-4H3z" />

@@ -24,7 +24,8 @@ void main() {
   color = texture(frame, vec2(0.5 + longitude / (2. * PI), 0.5 - latitude / PI));
 }`;
 
-export function panorama(canvas: HTMLCanvasElement, video: HTMLVideoElement) {
+export function panorama(canvas: HTMLCanvasElement, video: HTMLVideoElement,
+                         onView: (yaw: number, pitch: number) => void) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
   if (!gl) return null;
 
@@ -67,6 +68,7 @@ export function panorama(canvas: HTMLCanvasElement, video: HTMLVideoElement) {
     // Leave the main subject to the left of the title, including on portrait screens.
     yaw = heading * Math.PI / 180 + Math.atan(horizontal * 0.52);
     pitch = -0.06;
+    onView(yaw, pitch);
     draw();
   }
 
@@ -88,6 +90,7 @@ export function panorama(canvas: HTMLCanvasElement, video: HTMLVideoElement) {
     moved = true;
     yaw -= dx * 2 * horizontal / canvas.clientWidth;
     pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch + dy * 2 * vertical / canvas.clientHeight));
+    onView(yaw, pitch);
     draw();
   }
 
