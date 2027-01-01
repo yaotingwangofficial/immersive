@@ -2,18 +2,18 @@ import { ImmersiveHero } from "@/components/immersive-hero";
 import { media, results } from "@/lib/resources";
 
 const examples = [
-  { file: "orchestra", title: "Church orchestra", prompt: "A woman in a navy gown sings operatically from an open score" },
-  { file: "seaside", title: "Seaside market", prompt: "At a seaside market at sunset, a woman seated on a wooden chair on the left plays an acoustic guitar resting across her lap." },
-  { file: "square", title: "Town square", prompt: "Loud, resonant bell tolls from the clock tower recur throughout" },
-  { file: "cabin", title: "Cabin studio", prompt: "a man wearing over-ear headphones works at an illuminated music setup with a sunburst electric guitar hanging from his shoulder" },
-  { file: "concert", title: "Concert hall", prompt: "An orchestra performs on a wooden stage in a large concert hall facing rows of empty burgundy seats" },
-  { file: "standoff", title: "Cyberpunk standoff", prompt: "On a rain-soaked street in a cyberpunk city at night, a tall alien warrior on the left faces a heavily armored combat robot on the right across a narrow strip of wet pavement." }
+  { file: "orchestra", heading: 0, title: "Church orchestra", prompt: "A woman in a navy gown sings operatically from an open score" },
+  { file: "seaside", heading: -64, title: "Seaside market", prompt: "At a seaside market at sunset, a woman seated on a wooden chair on the left plays an acoustic guitar resting across her lap." },
+  { file: "square", heading: -27, title: "Town square", prompt: "Loud, resonant bell tolls from the clock tower recur throughout" },
+  { file: "cabin", heading: 52, title: "Cabin studio", prompt: "a man wearing over-ear headphones works at an illuminated music setup with a sunburst electric guitar hanging from his shoulder" },
+  { file: "concert", heading: -64, title: "Concert hall", prompt: "An orchestra performs on a wooden stage in a large concert hall facing rows of empty burgundy seats" },
+  { file: "standoff", heading: -45, title: "Cyberpunk standoff", prompt: "On a rain-soaked street in a cyberpunk city at night, a tall alien warrior on the left faces a heavily armored combat robot on the right across a narrow strip of wet pavement." }
 ];
 
 export default function HomePage() {
   return (
     <main>
-      <ImmersiveHero clips={examples.map(({ file, title }) => ({ file, title }))} />
+      <ImmersiveHero clips={examples.map(({ file, title, heading }) => ({ file, title, heading }))} />
       <section className="intro page-shell" id="about">
         <div className="section-label">01 <span /> ABOUT OMNIMERSE</div>
         <div className="intro-content">
