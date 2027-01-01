@@ -1,6 +1,7 @@
 import { ImmersiveHero } from "@/components/immersive-hero";
 import { media, results } from "@/lib/resources";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const examples = [
   { file: "orchestra", heading: 0, title: "Church orchestra", prompt: "A woman in a navy gown sings operatically from an open score" },
   { file: "seaside", heading: -64, title: "Seaside market", prompt: "At a seaside market at sunset, a woman seated on a wooden chair on the left plays an acoustic guitar resting across her lap." },
@@ -36,7 +37,7 @@ export default function HomePage() {
           <div className="example-grid">
             {examples.map(({ file, title, prompt }) => (
               <article key={file}>
-                <video controls playsInline preload="metadata" width="768" height="384"
+                <video controls playsInline preload="none" poster={basePath + "/posters/" + file + ".jpg"} width="768" height="384"
                   src={media + "/" + file + ".mp4"} aria-label={title} />
                 <h3>{title}</h3>
                 <p>“{prompt}”</p>

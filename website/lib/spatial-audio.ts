@@ -99,12 +99,14 @@ export function spatialPlayer(video: HTMLVideoElement, report: (mode: AudioMode)
   async function play(file: string, next: string) {
     const ticket = ++generation;
     stop();
-    video.muted = true;
+    // Let the embedded binaural track cover a slow network fetch.
+    video.muted = false;
     active = undefined;
     report("loading");
     try {
       const [, buffer] = await Promise.all([context.resume(), load(file)]);
       if (ticket !== generation) return;
+      video.muted = true;
       active = buffer;
       sync();
       report("spatial");

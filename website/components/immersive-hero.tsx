@@ -102,6 +102,7 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
       setMode("fixed");
       video.muted = false;
     }
+    video.muted = false;
     setMuted(false);
     void video.play().catch(() => {
       audio.current?.mute();
@@ -117,7 +118,7 @@ export function ImmersiveHero({ clips }: { clips: Clip[] }) {
         crossOrigin="anonymous"
         src={media + "/" + clip.file + ".mp4"}
         autoPlay
-        muted={muted || mode !== "fixed"}
+        muted={muted || mode === "spatial"}
         onEnded={advance}
         onPlaying={() => { failures.current = 0; }}
         onError={() => {
